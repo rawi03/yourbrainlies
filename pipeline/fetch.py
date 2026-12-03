@@ -1,0 +1,218 @@
+"""Fetch source clips (archive.org) and background audio (Epidemic Sound), transcribe, and
+commit the results. Binary outputs are encrypted with the public key in the request, so
+nothing licensed sits readable in this public repo."""
+import json, os, re, subprocess, sys, traceback, urllib.parse
+import requests
+
+req_path = sys.argv[1]
+req = json.load(open(req_path, encoding="utf-8"))
+rid = os.path.splitext(os.path.basename(req_path))[0]
+out = f"pipeline/out/{rid}"
+os.makedirs(out, exist_ok=True)
+LOG = open(f"{out}/log.txt", "w", encoding="utf-8")
+
+
+def log(*a):
+    s = " ".join(str(x) for x in a)
+    print(s)
+    LOG.write(s + "\n")
+    LOG.flush()
+
+
+S = requests.Session()
+S.headers["User-Agent"] = "reel-pipeline/1.0"
+tmp = "/tmp/work"
+os.makedirs(tmp, exist_ok=True)
+binaries = []
+
+
+def secs(v):
+    try:
+        if v is None:
+            return None
+        v = str(v)
+        if ":" in v:
+            t = 0
+            for x in v.split(":"):
+                t = t * 60 + float(x)
+            return t
+        return float(v)
+    except Exception:
+        return None
+
+
+def ff(src, dst, start=None, end=None):
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    if start is not None:
+        cmd += ["-ss", str(start)]
+    if end is not None:
+        cmd += ["-to", str(end)]
+    cmd += ["-i", src, "-vn", "-ac", "1", "-ar", "44100", "-b:a", "96k", dst]
+    subprocess.run(cmd, check=True)
+
+
+def dl(url, dst):
+    with S.get(url, stream=True, timeout=120) as r:
+        r.raise_for_status()
+        with open(dst, "wb") as f:
+            for c in r.iter_content(1 << 16):
+                f.write(c)
+
+
+def archive_search(cfg):
+    cands, seen = [], set()
+    kws = cfg.get("keywords", [])
+    for q in cfg["queries"]:
+        try:
+            r = S.get("https://archive.org/advancedsearch.php", timeout=60, params={
+                "q": q, "fl[]": ["identifier", "title", "creator", "licenseurl", "downloads"],
+                "sort[]": "downloads desc", "rows": cfg.get("rows", 25), "output": "json"})
+            docs = r.json()["response"]["docs"]
+        except Exception as e:
+            log("search failed", q, e)
+            continue
+        log("query", q, "->", len(docs))
+        for d in docs:
+            i = d["identifier"]
+            if i in seen:
+                continue
+            seen.add(i)
+            try:
+                files = S.get(f"https://archive.org/metadata/{i}", timeout=60).json().get("files", [])
+            except Exception as e:
+                log("meta failed", i, e)
+                continue
+            n = 0
+            for f in files:
+                if "mp3" not in f.get("format", "").lower() and not f.get("name", "").lower().endswith(".mp3"):
+                    continue
+                L = secs(f.get("length"))
+                if L is None or not (cfg.get("min_len", 60) <= L <= cfg.get("max_len", 330)):
+                    continue
+                label = (f.get("title") or "") + " " + f.get("name", "") + " " + str(d.get("title"))
+                cands.append({"identifier": i, "file": f["name"], "length": L, "file_title": f.get("title"),
+                              "item_title": d.get("title"), "creator": d.get("creator"),
+                              "license": d.get("licenseurl"), "downloads": d.get("downloads", 0),
+                              "kw": any(k in label for k in kws), "query": q})
+                n += 1
+                if n >= cfg.get("per_item", 3):
+                    break
+    cands.sort(key=lambda c: (bool(c["license"]), c["kw"], c["downloads"] or 0), reverse=True)
+    json.dump(cands, open(f"{out}/candidates.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    picks, used = [], set()
+    for c in cands:
+        if c["identifier"] in used:
+            continue
+        used.add(c["identifier"])
+        picks.append({"identifier": c["identifier"], "file": c["file"]})
+        if len(picks) >= cfg.get("pick", 3):
+            break
+    return picks
+
+
+def archive_get(items):
+    got = []
+    for k, it in enumerate(items):
+        try:
+            url = f"https://archive.org/download/{it['identifier']}/{urllib.parse.quote(it['file'])}"
+            raw = f"{tmp}/raw{k}"
+            dl(url, raw)
+            name = f"clip{k}.mp3"
+            ff(raw, f"{tmp}/{name}", it.get("start"), it.get("end"))
+            got.append({"name": name, **it})
+            binaries.append(name)
+            log("got", it["identifier"], it["file"])
+        except Exception as e:
+            log("download failed", it, e)
+    json.dump(got, open(f"{out}/clips.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return got
+
+
+def transcribe(clips, cfg):
+    from faster_whisper import WhisperModel
+    model = WhisperModel(cfg.get("model", "large-v3-turbo"), device="cpu", compute_type="int8", cpu_threads=4)
+    for c in clips:
+        try:
+            segs, _ = model.transcribe(f"{tmp}/{c['name']}", language=cfg.get("language", "ar"),
+                                       word_timestamps=True, vad_filter=True)
+            data = [{"start": s.start, "end": s.end, "text": s.text,
+                     "words": [{"w": w.word, "s": round(w.start, 3), "e": round(w.end, 3)} for w in (s.words or [])]}
+                    for s in segs]
+            json.dump(data, open(f"{out}/{c['name']}.transcript.json", "w", encoding="utf-8"), ensure_ascii=False)
+            log("transcribed", c["name"], len(data), "segments")
+        except Exception as e:
+            log("transcribe failed", c["name"], e)
+
+
+def epidemic(cfg):
+    key = os.environ.get("EPIDEMIC_API_KEY", "")
+    if not key:
+        log("EPIDEMIC_API_KEY secret not set; skipping Epidemic")
+        return
+    H = {"Authorization": f"Bearer {key}", "accept": "application/json"}
+    B = "https://api.epidemicsound.com/v0"
+    ids = list(cfg.get("get", []))
+    for n, s in enumerate(cfg.get("search", [])):
+        try:
+            r = S.get(f"{B}/tracks/search", headers=H, params=s["params"], timeout=60)
+            log("epidemic search", s["params"], r.status_code)
+            j = r.json()
+            json.dump(j.get("tracks", j), open(f"{out}/epidemic_search{n}.json", "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=1)
+            for t in j.get("tracks", [])[: s.get("auto", 0)]:
+                if t.get("id") and t["id"] not in ids:
+                    ids.append(t["id"])
+        except Exception as e:
+            log("epidemic search failed", e)
+    for tid in ids:
+        try:
+            r = S.get(f"{B}/tracks/{tid}/download", headers=H,
+                      params={"format": "mp3", "quality": "high", "expand": "stems"}, timeout=60)
+            log("epidemic download", tid, r.status_code)
+            if r.status_code != 200:
+                continue
+            j = r.json()
+            name = f"es_{tid}.mp3"
+            dl(j["url"], f"{tmp}/{name}")
+            binaries.append(name)
+            for st in j.get("stems") or []:
+                sn = f"es_{tid}_{re.sub(r'[^a-z0-9]', '', str(st.get('type', '')).lower())}.mp3"
+                try:
+                    dl(st["url"], f"{tmp}/{sn}")
+                    binaries.append(sn)
+                except Exception as e:
+                    log("stem failed", sn, e)
+        except Exception as e:
+            log("epidemic get failed", tid, e)
+
+
+def encrypt_all():
+    if not binaries:
+        return
+    pub = req.get("pubkey")
+    if not pub:
+        log("no pubkey in request; binaries not committed")
+        return
+    open(f"{tmp}/pub.pem", "w").write(pub)
+    subprocess.run(["openssl", "rand", "-hex", "-out", f"{tmp}/k", "32"], check=True)
+    subprocess.run(["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", f"{tmp}/pub.pem",
+                    "-in", f"{tmp}/k", "-out", f"{out}/key.enc"], check=True)
+    for b in binaries:
+        subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-pass", f"file:{tmp}/k",
+                        "-in", f"{tmp}/{b}", "-out", f"{out}/{b}.enc"], check=True)
+    log("encrypted", binaries)
+
+
+try:
+    items = list(req.get("archive_get", []))
+    if "archive_search" in req:
+        items += archive_search(req["archive_search"])
+    clips = archive_get(items) if items else []
+    if clips and "transcribe" in req:
+        transcribe(clips, req["transcribe"])
+    if "epidemic" in req:
+        epidemic(req["epidemic"])
+    encrypt_all()
+    log("done")
+except Exception:
+    log(traceback.format_exc())
