@@ -1,0 +1,4 @@
+key prefix epidemic_live length 47
+probe https://api.epidemicsound.com/v0 401 {"message":"Unauthorized"}
+probe https://partner-content-api.epidemicsound.com/v0 401 {"message":"Unauthorized"}
+done
