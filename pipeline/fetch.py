@@ -83,6 +83,8 @@ def archive_search(cfg):
                 log("meta failed", i, e)
                 continue
             n = 0
+            fl = lambda f: (f.get("title") or "") + " " + f.get("name", "")
+            files = sorted(files, key=lambda f: not any(k in fl(f) for k in kws))  # keyword-matching files first
             for f in files:
                 if "mp3" not in f.get("format", "").lower() and not f.get("name", "").lower().endswith(".mp3"):
                     continue
@@ -93,11 +95,11 @@ def archive_search(cfg):
                 cands.append({"identifier": i, "file": f["name"], "length": L, "file_title": f.get("title"),
                               "item_title": d.get("title"), "creator": d.get("creator"),
                               "license": d.get("licenseurl"), "downloads": d.get("downloads", 0),
-                              "kw": any(k in label for k in kws), "query": q})
+                              "kw": any(k in fl(f) for k in kws) or any(k in label for k in kws), "fkw": any(k in fl(f) for k in kws), "query": q})
                 n += 1
                 if n >= cfg.get("per_item", 3):
                     break
-    cands.sort(key=lambda c: (bool(c["license"]), c["kw"], c["downloads"] or 0), reverse=True)
+    cands.sort(key=lambda c: (c.get("fkw", False), c["kw"], bool(c["license"]), c["downloads"] or 0), reverse=True)
     json.dump(cands, open(f"{out}/candidates.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     picks, used = [], set()
     for c in cands:

@@ -1,0 +1,34 @@
+{
+ "pubkey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4eqEhRkwgOg9eMQwkHHC\n3tyPhf3BR84i1dnEICvlF825P1yPdlJm4YJa+2m+GjOQNDra8dF+wtdpW0IRRdXU\n8MOIZ/A4cVUucvtZZ7N/lnOycy5N9QC4ypNFutJCAVwQIDnMH8NQs959plg0L40X\ngpYYudwSJewSXstOH0+ZF3NPxEC8Kaa1ClOGG3MDZl1fBTz5StKtiyVkc3F4Lnrh\nHzcUTuMwrc8Yi+Syln1rGTEioEykuN86jfcyllVX4MPOuvedAKt60QX5v2k3c+vF\nRMfUcY1hinuWiFHF1yPraJh6pIsWfxJa5htK3Kpd5BSVLcMf50INsh6yE2dTGJTj\nhQIDAQAB\n-----END PUBLIC KEY-----\n",
+ "archive_search": {
+  "queries": [
+   "(title:(جريج) OR description:(جريج)) AND mediatype:audio",
+   "(title:(أويس القرني) OR title:(اويس القرني) OR description:(أويس القرني)) AND mediatype:audio",
+   "title:(بر الوالدين OR بر الأم OR دعوة الأم OR عقوق) AND title:(قصة OR قصص) AND mediatype:audio",
+   "title:(قصص) AND creator:(العوضي OR العريفي OR ابن عثيمين OR العثيمين OR الشعراوي OR الطنطاوي) AND mediatype:audio",
+   "title:(قصص السنة OR قصص نبوية OR قصص من السنة OR قصص الحديث) AND mediatype:audio"
+  ],
+  "keywords": [
+   "جريج",
+   "أويس",
+   "اويس",
+   "الأم",
+   "أمه",
+   "الوالدين",
+   "عقوق"
+  ],
+  "rows": 25,
+  "per_item": 2,
+  "min_len": 60,
+  "max_len": 1200,
+  "pick": 10
+ },
+ "keep": {
+  "n": 5,
+  "min_spread": 34
+ },
+ "transcribe": {
+  "model": "large-v3-turbo",
+  "language": "ar"
+ }
+}
