@@ -239,6 +239,8 @@ try:
     if "archive_search" in req:
         items += archive_search(req["archive_search"])
     clips = archive_get(items, req.get("keep")) if items else []
+    for i, lp in enumerate(req.get("local_audio", [])):  # short reference clips committed to the repo
+        nm = f"local{i}.mp3"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", lp, "-ac", "1", "-ar", "44100", f"{tmp}/{nm}"], check=True); clips.append({"name": nm, "src": lp})
     if clips and "transcribe" in req:
         transcribe(clips, req["transcribe"])
     if "epidemic" in req:
