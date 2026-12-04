@@ -1,0 +1,18 @@
+query (title:(جريج) OR description:(جريج)) AND mediatype:audio -> 13
+query (title:(أويس القرني) OR title:(اويس القرني) OR description:(أويس القرني)) AND mediatype:audio -> 25
+query title:(بر الوالدين OR بر الأم OR دعوة الأم OR عقوق) AND title:(قصة OR قصص) AND mediatype:audio -> 1
+query title:(قصص) AND creator:(العوضي OR العريفي OR ابن عثيمين OR العثيمين OR الشعراوي OR الطنطاوي) AND mediatype:audio -> 4
+query title:(قصص السنة OR قصص نبوية OR قصص من السنة OR قصص الحديث) AND mediatype:audio -> 0
+got media-way2allah-_1132 Dr._Hazem_Shouman_-_alknaa_alrsmea_d_._hazm_shwman,_18_-_lmaza_dl_brsesa_wsbt_greg_alhlka___alkran_gherne__d_._hazm_shwman.mp3 spread 28.4 floor -39.9 quiet 0.011
+got 28-._20260804 28- من قصص عقوق الوالدين (بر الوالدين)  د.محمد إسماعيل المقدم.mp3 spread 45.1 floor -50.9 quiet 0.012
+got shiher-abohashim-joraij 2.mp3 spread 13.6 floor -18.6 quiet 0.001
+got 3_20251028_202510 سيدنا أيوب.mp3 spread 32.8 floor -43.7 quiet 0.003
+got rabiea3568356835683568865 003.mp3 spread 13.1 floor -26.7 quiet 0.01
+got rabieaaa22472437243724327447 002.mp3 spread 28.0 floor -40.4 quiet 0.017
+got 483568356837_gmail_001 002.mp3 spread 11.8 floor -18.1 quiet 0.0
+got rabieaaa2039_57777777 002.mp3 spread 24.1 floor -30.1 quiet 0.004
+got 128kb-----SudaisAndShuraym----mixed---translation---mp3----quran---_866 001.mp3 spread 26.7 floor -41.7 quiet 0.036
+got rabieaaa2001453723457247247 003.mp3 spread 18.5 floor -36.6 quiet 0.028
+transcribed clip1.mp3 482 segments
+encrypted ['clip1.mp3']
+done
