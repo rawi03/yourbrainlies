@@ -1,0 +1,6 @@
+got aldouniya_qissas-wibar_al3awadi 03.mp3 spread 35.1 floor -54.3 quiet 0.089
+got aldouniya_qissas-wibar_al3awadi 08.mp3 spread 38.2 floor -57.2 quiet 0.135
+transcribed clip1.mp3 322 segments
+transcribed clip0.mp3 357 segments
+encrypted ['clip1.mp3', 'clip0.mp3']
+done

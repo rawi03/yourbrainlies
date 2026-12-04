@@ -1,0 +1,18 @@
+[
+ {
+  "name": "clip1.mp3",
+  "identifier": "aldouniya_qissas-wibar_al3awadi",
+  "file": "08.mp3",
+  "spread_db": 38.2,
+  "floor_db": -57.2,
+  "quiet": 0.135
+ },
+ {
+  "name": "clip0.mp3",
+  "identifier": "aldouniya_qissas-wibar_al3awadi",
+  "file": "03.mp3",
+  "spread_db": 35.1,
+  "floor_db": -54.3,
+  "quiet": 0.089
+ }
+]
