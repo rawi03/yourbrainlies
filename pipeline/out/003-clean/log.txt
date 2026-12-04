@@ -1,0 +1,23 @@
+query title:(برنامج إذاعي) AND title:(قصة OR قصص) AND mediatype:audio -> 1
+query title:(قصص التابعين OR صور من حياة التابعين OR صور من حياة الصحابة) AND mediatype:audio -> 1
+query title:(قصة وعبرة OR قصص مؤثرة OR قصص السلف) AND mediatype:audio AND language:(ara OR arabic) -> 0
+query subject:(قصص) AND mediatype:audio AND (title:(إذاعة) OR subject:(إذاعة OR radio)) -> 5
+query title:(قصة) AND mediatype:audio AND licenseurl:[* TO *] -> 30
+got 20200403_20200403_1322 02- كل يوم قصة _ رؤية رجل من أهل الجنة لصاحبه في ا(MP3_128K).mp3 spread 28.0 floor -38.9 quiet 0.02
+got ar_065_Qe9t_Islam_9a7abee ar_001_Qe9t_Islam_9a7abee.mp3 spread 44.9 floor -68.9 quiet 0.282
+got koni1436_gmail_20180913_2250 قصة طريفة عن الحجاج بن يوسف الثقفي في الفرق بين العصامي والعظامي لفضيلة الشيخ عبد الرحمن بن عوف كوني حفظه الله ورعاه.mp3 spread 27.6 floor -42.1 quiet 0.004
+got the-story-of-hearts_202006 output_449953290533848_moises-Video.Guru_20200616_200111774.mp4-vocals.mp3 spread 7.9 floor -22.8 quiet 0.01
+got ethaf_alkhaleet_bemajara_fee_majreet ethaf_alkhaleet_bemajara_fee_majreet.mp3 spread 52.0 floor -69.9 quiet 0.184
+got AblaFadeela AblaFadela0002.mp3 spread 28.8 floor -32.6 quiet 0.0
+got islami-253 أروع القصص المغيرة بن شعبة مع عامل كسرى  للشيخ الحويني.mp3 spread 39.0 floor -57.1 quiet 0.246
+transcribed clip4.mp3 118 segments
+transcribed clip1.mp3 96 segments
+transcribed clip6.mp3 107 segments
+transcribed clip5.mp3 83 segments
+transcribed clip0.mp3 69 segments
+epidemic search {'term': 'humming', 'limit': 20} 401
+epidemic search {'term': 'a cappella vocal chant', 'limit': 20} 401
+epidemic search {'term': 'middle eastern vocal hum', 'limit': 20} 401
+epidemic search {'term': 'choir humming meditative', 'limit': 20} 401
+encrypted ['clip4.mp3', 'clip1.mp3', 'clip6.mp3', 'clip5.mp3', 'clip0.mp3']
+done

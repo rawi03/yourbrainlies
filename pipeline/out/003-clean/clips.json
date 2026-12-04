@@ -1,0 +1,42 @@
+[
+ {
+  "name": "clip4.mp3",
+  "identifier": "ethaf_alkhaleet_bemajara_fee_majreet",
+  "file": "ethaf_alkhaleet_bemajara_fee_majreet.mp3",
+  "spread_db": 52.0,
+  "floor_db": -69.9,
+  "quiet": 0.184
+ },
+ {
+  "name": "clip1.mp3",
+  "identifier": "ar_065_Qe9t_Islam_9a7abee",
+  "file": "ar_001_Qe9t_Islam_9a7abee.mp3",
+  "spread_db": 44.9,
+  "floor_db": -68.9,
+  "quiet": 0.282
+ },
+ {
+  "name": "clip6.mp3",
+  "identifier": "islami-253",
+  "file": "أروع القصص المغيرة بن شعبة مع عامل كسرى  للشيخ الحويني.mp3",
+  "spread_db": 39.0,
+  "floor_db": -57.1,
+  "quiet": 0.246
+ },
+ {
+  "name": "clip5.mp3",
+  "identifier": "AblaFadeela",
+  "file": "AblaFadela0002.mp3",
+  "spread_db": 28.8,
+  "floor_db": -32.6,
+  "quiet": 0.0
+ },
+ {
+  "name": "clip0.mp3",
+  "identifier": "20200403_20200403_1322",
+  "file": "02- كل يوم قصة _ رؤية رجل من أهل الجنة لصاحبه في ا(MP3_128K).mp3",
+  "spread_db": 28.0,
+  "floor_db": -38.9,
+  "quiet": 0.02
+ }
+]
