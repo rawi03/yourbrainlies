@@ -110,7 +110,22 @@ def archive_search(cfg):
     return picks
 
 
-def archive_get(items):
+def cleanliness(path):
+    """Speech-to-noise spread in dB: loud 50 ms frames (90th pct) minus quiet frames (10th pct).
+    Studio/radio recordings land around 35-50, lecture rooms around 15-25. Also the share of
+    frames that are near-silent: real pauses only exist in clean recordings."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    n = 800
+    f = x[: len(x) // n * n].reshape(-1, n)
+    db = 20 * np.log10(np.sqrt((f ** 2).mean(1)) + 1e-9)
+    p10, p90 = np.percentile(db, 10), np.percentile(db, 90)
+    return round(float(p90 - p10), 1), round(float(p10), 1), round(float((db < -55).mean()), 3)
+
+
+def archive_get(items, keep=None):
     got = []
     for k, it in enumerate(items):
         try:
@@ -119,11 +134,16 @@ def archive_get(items):
             dl(url, raw)
             name = f"clip{k}.mp3"
             ff(raw, f"{tmp}/{name}", it.get("start"), it.get("end"))
-            got.append({"name": name, **it})
-            binaries.append(name)
-            log("got", it["identifier"], it["file"])
+            spread, floor, quiet = cleanliness(f"{tmp}/{name}")
+            got.append({"name": name, **it, "spread_db": spread, "floor_db": floor, "quiet": quiet})
+            log("got", it["identifier"], it["file"], "spread", spread, "floor", floor, "quiet", quiet)
         except Exception as e:
             log("download failed", it, e)
+    got.sort(key=lambda c: (c["spread_db"], c["quiet"]), reverse=True)
+    if keep:
+        got = [c for c in got if c["spread_db"] >= keep.get("min_spread", 0)][: keep.get("n", 4)]
+    for c in got:
+        binaries.append(c["name"])
     json.dump(got, open(f"{out}/clips.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return got
 
@@ -207,7 +227,7 @@ try:
     items = list(req.get("archive_get", []))
     if "archive_search" in req:
         items += archive_search(req["archive_search"])
-    clips = archive_get(items) if items else []
+    clips = archive_get(items, req.get("keep")) if items else []
     if clips and "transcribe" in req:
         transcribe(clips, req["transcribe"])
     if "epidemic" in req:
