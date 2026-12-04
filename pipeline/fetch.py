@@ -169,8 +169,17 @@ def epidemic(cfg):
     if not key:
         log("EPIDEMIC_API_KEY secret not set; skipping Epidemic")
         return
+    key = key.strip()
+    log("key prefix", key[:13], "length", len(key))
     H = {"Authorization": f"Bearer {key}", "accept": "application/json"}
-    B = "https://api.epidemicsound.com/v0"
+    B = None
+    for base in cfg.get("bases", ["https://api.epidemicsound.com/v0", "https://partner-content-api.epidemicsound.com/v0"]):
+        r = S.get(f"{base}/tracks", headers=H, params={"limit": 1}, timeout=60)
+        log("probe", base, r.status_code, r.text[:160])
+        if r.status_code == 200 and B is None:
+            B = base
+    if B is None:
+        return
     ids = list(cfg.get("get", []))
     for n, s in enumerate(cfg.get("search", [])):
         try:
