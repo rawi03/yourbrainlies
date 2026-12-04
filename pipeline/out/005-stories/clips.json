@@ -1,0 +1,26 @@
+[
+ {
+  "name": "clip3.mp3",
+  "identifier": "20221005_20221005_2005",
+  "file": "alhlk-29-brnamg-ks-oa-y-2-alshykh-nbyl-alaaody.mp3",
+  "spread_db": 37.5,
+  "floor_db": -55.7,
+  "quiet": 0.126
+ },
+ {
+  "name": "clip7.mp3",
+  "identifier": "aldouniya_qissas-wibar_al3awadi",
+  "file": "01.mp3",
+  "spread_db": 34.6,
+  "floor_db": -50.9,
+  "quiet": 0.052
+ },
+ {
+  "name": "clip8.mp3",
+  "identifier": "way_214_201605",
+  "file": "2 (1).mp3",
+  "spread_db": 34.1,
+  "floor_db": -51.1,
+  "quiet": 0.017
+ }
+]

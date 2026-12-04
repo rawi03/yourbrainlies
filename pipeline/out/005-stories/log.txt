@@ -1,0 +1,20 @@
+query title:(الغار) AND title:(قصة OR أصحاب OR الثلاثة) AND mediatype:audio -> 7
+query title:(أصحاب الأخدود OR الغلام والملك OR صاحب الجنتين) AND mediatype:audio -> 0
+query title:(قصص) AND creator:(العوضي OR العريفي OR الشقيري OR السويدان) AND mediatype:audio -> 4
+query title:(نبيل العوضي) AND title:(قصة OR قصص) AND mediatype:audio -> 25
+query title:(قصص من السنة OR قصص نبوية OR قصص الحديث) AND mediatype:audio -> 0
+got 09_20251028 0 - المقدمة.mp3 spread 26.2 floor -31.4 quiet 0.0
+got 9asas_almoshta9 25.mp3 spread 26.9 floor -31.8 quiet 0.0
+got Qissat_Alfarou9 9issat_Alfarou9_01.mp3 spread 32.4 floor -43.1 quiet 0.002
+got 20221005_20221005_2005 alhlk-29-brnamg-ks-oa-y-2-alshykh-nbyl-alaaody.mp3 spread 37.5 floor -55.7 quiet 0.126
+got 9issat_Alfarouk_uP_bY_mUSLEm 001.mp3 spread 32.8 floor -52.6 quiet 0.041
+got 9isat-faroq_up-by-ayoub-islam 01.mp3 spread 32.4 floor -43.1 quiet 0.002
+got forsan2009-331 090826_112321.mp3 spread 32.7 floor -54.1 quiet 0.074
+got aldouniya_qissas-wibar_al3awadi 01.mp3 spread 34.6 floor -50.9 quiet 0.052
+got way_214_201605 2 (1).mp3 spread 34.1 floor -51.1 quiet 0.017
+got alkhaili_29 29- قصة سيدنا سليمان  (أروع القصص)نبيل العوضي.mp3 spread 27.8 floor -35.6 quiet 0.002
+transcribed clip3.mp3 71 segments
+transcribed clip7.mp3 263 segments
+transcribed clip8.mp3 299 segments
+encrypted ['clip3.mp3', 'clip7.mp3', 'clip8.mp3']
+done
