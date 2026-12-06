@@ -253,9 +253,9 @@ try:
         for c in clips:
             try:
                 st = f"{tmp}/{c['name']}.wav"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{tmp}/{c['name']}", "-ar", "44100", "-ac", "2", st], check=True)
-                subprocess.run([sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", req.get("demucs_model", "htdemucs_ft"), "-o", f"{tmp}/sep", st], check=True)
+                subprocess.run([sys.executable, "-m", "demucs"] + ([] if req.get("demucs_four") else ["--two-stems=vocals"]) + ["-n", req.get("demucs_model", "htdemucs_ft"), "-o", f"{tmp}/sep", st], check=True)
                 d = glob.glob(f"{tmp}/sep/*/{c['name']}")[0]
-                for stem in ("vocals", "no_vocals"):
+                for stem in (("vocals", "drums", "bass", "other") if req.get("demucs_four") else ("vocals", "no_vocals")):
                     nm = f"{c['name']}.{stem}.wav"; shutil.copy(f"{d}/{stem}.wav", f"{tmp}/{nm}"); binaries.append(nm)
                 log("separated", c["name"])
             except Exception as e:
