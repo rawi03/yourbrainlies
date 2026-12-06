@@ -1,6 +1,9 @@
 """Fetch source clips (archive.org) and background audio (Epidemic Sound), transcribe, and
 commit the results. Binary outputs are encrypted with the public key in the request, so
 nothing licensed sits readable in this public repo."""
+import shutil
+import glob
+import sys
 import json, os, re, subprocess, sys, traceback, urllib.parse
 import requests
 
@@ -245,6 +248,18 @@ try:
         transcribe(clips, req["transcribe"])
     if "epidemic" in req:
         epidemic(req["epidemic"])
+    if req.get("separate_vocals"):  # demucs two-stem split of local clips -> vocals + rest
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "torch", "torchaudio", "--index-url", "https://download.pytorch.org/whl/cpu"], check=True); subprocess.run([sys.executable, "-m", "pip", "install", "-q", "demucs", "soundfile"], check=True)
+        for c in clips:
+            try:
+                st = f"{tmp}/{c['name']}.wav"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{tmp}/{c['name']}", "-ar", "44100", "-ac", "2", st], check=True)
+                subprocess.run([sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", req.get("demucs_model", "htdemucs_ft"), "-o", f"{tmp}/sep", st], check=True)
+                d = glob.glob(f"{tmp}/sep/*/{c['name']}")[0]
+                for stem in ("vocals", "no_vocals"):
+                    nm = f"{c['name']}.{stem}.wav"; shutil.copy(f"{d}/{stem}.wav", f"{tmp}/{nm}"); binaries.append(nm)
+                log("separated", c["name"])
+            except Exception as e:
+                log("separate failed", c["name"], e)
     encrypt_all()
     log("done")
 except Exception:
