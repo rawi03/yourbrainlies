@@ -1,0 +1,3 @@
+separated local0.mp3
+encrypted ['local0.mp3.vocals.wav', 'local0.mp3.drums.wav', 'local0.mp3.bass.wav', 'local0.mp3.other.wav']
+done
