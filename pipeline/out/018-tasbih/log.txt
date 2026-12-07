@@ -1,0 +1,23 @@
+query title:(سبحان الله وبحمده) AND mediatype:audio -> 9
+query title:(تسبيح OR التسبيح) AND mediatype:audio -> 25
+query title:(سبحان الله) AND title:(مكرر OR مكررة OR تكرار OR 100 OR مرة) AND mediatype:audio -> 4
+query title:(subhanallah OR "subhan allah") AND mediatype:audio -> 25
+query title:(اذكار OR أذكار) AND title:(سبحان) AND mediatype:audio -> 0
+got 20250318_20250318_2326 📻💦قطرات الندي _تسبيح_ شعر _ محمد ضياء الصابوني 💦الإذاعيالقديرـ عزت سعد الدين.mp3 spread 30.1 floor -36.9 quiet 0.0
+got MaherZainSubhanAllahftMesutKurtis Nogomi.com_maher_zain-12.subhana_allahftMesutKurtis.mp3 spread 13.8 floor -23.0 quiet 0.025
+got Zikir1Subhanallah zikir 1-subhanallah.mp3 spread 17.7 floor -28.9 quiet 0.015
+got Zikir2Subhanallah zikir 2-subhanallah.mp3 spread 14.6 floor -27.6 quiet 0.019
+got 20241201_20241201_1858 حكم استخدام خاتم التسبيح؟ لفضيلة الشيخ سليمان الرحيلي.mp3 spread 21.9 floor -32.5 quiet 0.0
+got 20260404_20260404_1649 سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته.mp3 spread 34.0 floor -46.2 quiet 0.036
+got 20260403_20260403_2128 اذكار الصباح  (سبحان الله وبحمده سبحان الله العظيم ).mp3 spread 20.3 floor -31.4 quiet 0.025
+got AdzanAsalIndonesiaSubhanallah Adzan - asal indonesia subhanallah.mp3 spread 12.3 floor -21.8 quiet 0.01
+got fawaid_113 11 (1).mp3 spread 29.3 floor -41.7 quiet 0.001
+got 100-hd_202604 سبحان الله وبحمده 100 مرة  HD بصوت و صورة و عدد.mp3 spread 23.9 floor -40.9 quiet 0.058
+transcribed clip5.mp3 5 segments
+transcribed clip0.mp3 66 segments
+transcribed clip8.mp3 11 segments
+transcribed clip9.mp3 25 segments
+transcribed clip4.mp3 75 segments
+transcribed clip6.mp3 1 segments
+encrypted ['clip5.mp3', 'clip0.mp3', 'clip8.mp3', 'clip9.mp3', 'clip4.mp3', 'clip6.mp3']
+done
