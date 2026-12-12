@@ -159,7 +159,7 @@ def transcribe(clips, cfg):
     for c in clips:
         try:
             segs, _ = model.transcribe(f"{tmp}/{c['name']}", language=cfg.get("language", "ar"),
-                                       word_timestamps=True, vad_filter=True)
+                                       word_timestamps=True, vad_filter=cfg.get("vad", True), initial_prompt=cfg.get("initial_prompt"))
             data = [{"start": s.start, "end": s.end, "text": s.text,
                      "words": [{"w": w.word, "s": round(w.start, 3), "e": round(w.end, 3)} for w in (s.words or [])]}
                     for s in segs]
