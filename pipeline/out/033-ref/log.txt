@@ -1,0 +1,6 @@
+transcribed local0.mp3 1 segments
+transcribed local1.mp3 1 segments
+transcribed local2.mp3 1 segments
+transcribed local3.mp3 1 segments
+transcribed local4.mp3 1 segments
+done
