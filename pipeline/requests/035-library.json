@@ -1,0 +1,27 @@
+{
+ "library": {
+  "min_len": 35,
+  "max_len": 300,
+  "rows": 60,
+  "items": [
+   "muslim_up_by_ayoub-islam",
+   "aldouniya_qissas-wibar_al3awadi",
+   "28-._20260804"
+  ],
+  "queries": [
+   "title:(قصص) AND title:(قصيرة OR مؤثرة OR واقعية OR وعبر) AND mediatype:audio",
+   "title:(قصص) AND creator:(العوضي OR العريفي OR الحويني OR المقدم OR المغامسي OR المنجد OR السدلان OR الطنطاوي OR العثيمين OR الشنقيطي OR المصلح OR حسان OR يعقوب OR الراشد OR القرني OR المشاري OR الجبيلان OR الكملي) AND mediatype:audio",
+   "title:(قصة OR قصه) AND title:(العوضي OR العريفي OR الحويني OR المقدم OR المغامسي OR المنجد OR السدلان OR الطنطاوي OR العثيمين OR الشنقيطي OR المصلح OR حسان OR يعقوب OR الراشد OR القرني OR المشاري OR الجبيلان OR الكملي) AND mediatype:audio",
+   "title:(مقاطع) AND title:(مؤثرة OR دعوية OR قصيرة OR اسلامية OR إسلامية) AND mediatype:audio",
+   "title:(قصص) AND title:(التائبين OR الصالحين OR السلف OR الصحابة OR الوالدين OR التوبة) AND mediatype:audio",
+   "title:(قصص) AND licenseurl:(*creativecommons*) AND mediatype:audio"
+  ],
+  "islamhouse": {
+   "key": "paV29H2gm56kvLPy",
+   "types": [
+    "audios"
+   ],
+   "pages": 120
+  }
+ }
+}

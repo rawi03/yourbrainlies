@@ -237,13 +237,113 @@ def encrypt_all():
     log("encrypted", binaries)
 
 
+STORY = ["قصة", "قصه", "قصص", "حكاية", "موقف", "أم ", "الأم", "أمه", "أمي", "والد", "توبة", "تاب", "القبر", "مات", "موت", "سجدة", "ساجد", "الصلاة", "دعاء", "دعوة", "فتاة", "شاب", "رجل", "امرأة", "عجوز", "مغسل", "جنازة", "خاتمة"]
+CORE = ["قصة", "قصه", "قصص", "حكاية", "موقف"]
+SKIP = ["نشيد", "انشود", "أنشود", "رنة", "رنات", "نغم", "لطمي", "حسيني", "رادود", "موسيق", "أغني", "اغني", "سورة", "تلاوة", "الشيعة", "الرافض", "داعش", "جهاد"]
+
+
+def library(cfg):
+    """Index short stories (names, lengths, links only: no audio) from archive.org and IslamHouse into pipeline/library.json."""
+    lib = {}
+    lo, hi = cfg.get("min_len", 35), cfg.get("max_len", 300)
+
+    def ok(label, own):
+        return any(k in label for k in CORE) and not any(k in label for k in SKIP) or (any(k in own for k in STORY) and not any(k in label for k in SKIP))
+
+    ids = {i: {} for i in cfg.get("items", [])}
+    for q in cfg.get("queries", []):
+        try:
+            docs = S.get("https://archive.org/advancedsearch.php", timeout=60, params={"q": q, "fl[]": ["identifier", "title", "creator", "licenseurl", "downloads"], "sort[]": "downloads desc", "rows": cfg.get("rows", 40), "output": "json"}).json()["response"]["docs"]
+            log("library query", q, len(docs))
+            for d in docs:
+                ids.setdefault(d["identifier"], d)
+        except Exception as e:
+            log("library query failed", q, e)
+    for i in ids:
+        try:
+            m = S.get(f"https://archive.org/metadata/{i}", timeout=60).json()
+        except Exception as e:
+            log("meta failed", i, e)
+            continue
+        md, n = m.get("metadata", {}), 0
+        for f in m.get("files", []):
+            nm, L = f.get("name", ""), secs(f.get("length"))
+            if not nm.lower().endswith(".mp3") or L is None or not lo <= L <= hi:
+                continue
+            own = (f.get("title") or "") + " " + nm
+            if not ok(own + " " + str(md.get("title")), own):
+                continue
+            u = f"https://archive.org/download/{i}/{urllib.parse.quote(nm)}"
+            lib[u] = {"source": "archive.org", "title": f.get("title") or nm, "file": nm, "secs": round(L), "speaker": f.get("artist") or f.get("creator") or md.get("creator"), "collection": md.get("title"), "license": md.get("licenseurl"), "identifier": i, "url": u}
+            n += 1
+        if n:
+            log("library item", i, n)
+    ih = cfg.get("islamhouse")
+    if ih:
+        base = f"https://api3.islamhouse.com/v3/{ih['key']}/main"
+        for kind in ih.get("types", ["audios"]):
+            page = 1
+            while page <= ih.get("pages", 80):
+                try:
+                    r = S.get(f"{base}/{kind}/ar/ar/{page}/50/json", timeout=60)
+                    if page == 1:
+                        log("islamhouse", kind, r.status_code, r.text[:300])
+                    j = r.json()
+                    data = j.get("data") or []
+                except Exception as e:
+                    log("islamhouse failed", kind, page, e)
+                    break
+                for d in data:
+                    t = (d.get("title") or "")
+                    if any(k in t for k in CORE) and not any(k in t for k in SKIP):
+                        for a in d.get("attachments") or []:
+                            u = a.get("url") or ""
+                            if u.lower().endswith(".mp3"):
+                                lib[u] = {"source": "IslamHouse", "title": t + (" | " + a["description"] if a.get("description") else ""), "about": (d.get("description") or "")[:200], "size": a.get("size"), "speaker": ", ".join(p.get("title", "") for p in d.get("prepared_by") or []), "id": d.get("id"), "url": u}
+                last = (j.get("links") or {}).get("pages_number") or page
+                if not data or page >= int(last):
+                    break
+                page += 1
+            log("islamhouse", kind, "pages read", page)
+    rows = sorted(lib.values(), key=lambda r: (r["source"], str(r.get("speaker")), r["title"]))
+    json.dump(rows, open("pipeline/library.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    log("library size", len(rows))
+
+
+def url_get(items, k0):
+    """Fetch chosen library entries by direct link (archive.org or IslamHouse only)."""
+    got = []
+    for k, it in enumerate(items):
+        host = urllib.parse.urlparse(it["url"]).hostname or ""
+        if not (host == "archive.org" or host.endswith(".islamhouse.com") or host == "islamhouse.com"):
+            log("host refused", host)
+            continue
+        try:
+            raw, name = f"{tmp}/u{k}", f"story{k0 + k}.mp3"
+            dl(it["url"], raw)
+            ff(raw, f"{tmp}/{name}", it.get("start"), it.get("end"))
+            sp, fl, qu = cleanliness(f"{tmp}/{name}")
+            got.append({"name": name, **it, "spread_db": sp, "floor_db": fl, "quiet": qu})
+            binaries.append(name)
+            log("got", it["url"], sp, fl, qu)
+        except Exception as e:
+            log("url failed", it, e)
+    return got
+
+
 try:
+    if "library" in req:
+        library(req["library"])
     items = list(req.get("archive_get", []))
     if "archive_search" in req:
         items += archive_search(req["archive_search"])
     clips = archive_get(items, req.get("keep")) if items else []
     for i, lp in enumerate(req.get("local_audio", [])):  # short reference clips committed to the repo
         nm = f"local{i}.mp3"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", lp, "-ac", "1", "-ar", "44100", f"{tmp}/{nm}"], check=True); clips.append({"name": nm, "src": lp})
+    if req.get("url_get"):
+        ug = url_get(req["url_get"], 0)
+        clips += ug
+        json.dump(ug, open(f"{out}/stories.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if clips and "transcribe" in req:
         transcribe(clips, req["transcribe"])
     if "epidemic" in req:
