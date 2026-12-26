@@ -1,0 +1,87 @@
+library query title:(قصص) AND title:(قصيرة OR مؤثرة OR واقعية OR وعبر) AND mediatype:audio 27
+library query title:(قصص) AND creator:(العوضي OR العريفي OR الحويني OR المقدم OR المغامسي OR المنجد OR السدلان OR الطنطاوي OR العثيمين OR الشنقيطي OR المصلح OR حسان OR يعقوب OR الراشد OR القرني OR المشاري OR الجبيلان OR الكملي) AND mediatype:audio 8
+library query title:(قصة OR قصه) AND title:(العوضي OR العريفي OR الحويني OR المقدم OR المغامسي OR المنجد OR السدلان OR الطنطاوي OR العثيمين OR الشنقيطي OR المصلح OR حسان OR يعقوب OR الراشد OR القرني OR المشاري OR الجبيلان OR الكملي) AND mediatype:audio 60
+library query title:(مقاطع) AND title:(مؤثرة OR دعوية OR قصيرة OR اسلامية OR إسلامية) AND mediatype:audio 60
+library query title:(قصص) AND title:(التائبين OR الصالحين OR السلف OR الصحابة OR الوالدين OR التوبة) AND mediatype:audio 16
+library query title:(قصص) AND licenseurl:(*creativecommons*) AND mediatype:audio 37
+library item muslim_up_by_ayoub-islam 56
+library item 9isass-anbiyae 2
+library item QASAS-WA-3ibar_201606 8
+library item QASAS-WA-3ibar 8
+library item mmasoud_petrobel_20180422_1206 8
+library item Qisas_wa_Ibar 3
+library item aa_217 1
+library item madinaswave_gmail_20130825 1
+library item ahmed.azab 3
+library item waleman-s487 80
+library item 20240620_20240620_1129 1
+library item ahmed_Flv 1
+library item 4248-abu-hatm-saeed-alqady_qrtoba-audio-series-3659 12
+library item saidalkamli 33
+library item BDRALMSHARY02 1
+library item 20221005_20221005_2005 35
+library item 20200403_20200403_1322 75
+library item alkhaili_29 1
+library item mgrby1_gmail_00_2 1
+library item Moath_a4_hotmail_20130920_2255 1
+library item Moath_a4_hotmail_20131004 1
+library item saad_hamdan90_yahoo_20140202 1
+library item the-story-of-hearts_202006 1
+library item yt-1s.com-27 1
+library item fena-keer.1 1
+library item ma9ate3-islamiya 47
+library item way2sona_20160319_1532 19
+library item Khalid.Al-Rashid.03 5
+library item silh_miq 2
+library item ma9ate3-islamiya_up-by_ayoub-islam 55
+library item Mghamsi_Mawsoa-ma9ati3-mp3 19
+library item Mawsoa-mp3_Elahmad 30
+library item Ma9ati3-Salah-ALMaghamsi 15
+library item Moghamsi_uP_bY_mUSLEm 3
+library item y-2mate.com-2021 10
+library item k1031d 1
+library item y-2mate.com_20210428 23
+library item Shenqiti-mp3_Mawsoa 23
+library item Ma9ate3-Mo2atira_Mghamsi-mp3 18
+library item y-2mate.com_202105 12
+library item mmasoud_petrobel_201804 75
+library item tawbah2013 1
+library item Mawsoa-Elahmad 28
+library item way2sona_20160319_1628 23
+library item nbi_ibi 1
+library item Ma9ate3-mix-1_Mghamsi-mp3 14
+library item y-2mate.com_20210427 104
+library item Islamic_Tape-733_uP_bY_mUSLEm 9
+library item alhm999 3
+library item y-2mate.com_20210427_1519 14
+library item way2sona_20160321_2153 19
+library item y-2mate.com_20210419 3
+library item lle_sq 2
+library item y-2mate.com_20210428_1312 19
+library item Ma9ate3-Ma3a-quran4_Mghamsi-mp3 9
+library item y-2mate.com_20210428_1740 15
+library item aa_887 15
+library item raj3elsada-mqate3 2
+library item Ma9ate3-Ma3a-quran-1_Mghamsi-mp3 4
+library item sil910 2
+library item 20120122_201511 17
+library item 1187ad 4
+library item y-2mate.com-2017-hd 17
+library item Ma9ate3-M3a-quran3_Mghamsi-mp3 2
+library item Ma9ate3-Nadrat-Na3eem_Mghamsi-mp3 5
+library item aa_17_201609 1
+library item Mohamed-Sawi_Mawsoa-mp3 1
+library item y-2mate.com_20210427_1455 17
+library item y-2mate.com-5 5
+library item mmasoud_petrobel_20180423 38
+library item msah_il 1
+library item islami-250 34
+library item islami-253 10
+library item 3_20251028_202510 1
+library item 09_20251028 1
+library item 20240113_20240113_2050 1
+library item waleman-s116 10
+islamhouse audios 200 {"data":[{"id":2844667,"source_id":2844667,"title":"\u0643\u062a\u0627\u0628 \u0623\u0646\u0627 \u0627\u0644\u0645\u062f\u0646\u064a\u0629 - \u0642\u0631\u0627\u0621\u0629 \u0635\u0648\u062a\u064a\u0629","type":"audios","add_date":1778851868,"update_date":1778955928,"description":"\u0642\u0631\u0627
+islamhouse audios pages read 77
+library size 1160
+done
