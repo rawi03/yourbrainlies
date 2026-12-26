@@ -1,0 +1,18 @@
+got https://archive.org/download/20200403_20200403_1322/56-%20%D9%83%D9%84%20%D9%8A%D9%88%D9%85%20%D9%82%D8%B5%D8%A9%20_%D9%82%D8%B5%D8%A9%20%D9%81%D9%8A%20%D9%81%D8%B1%D8%AD%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A8%D8%AA%D9%88%D8%A8%D8%A9%20%D8%B9%D8%A8%D8%AF%D9%87_%D8%A8%D9%86%20%D8%B9%D8%AB%D9%8A%D9%85%28MP3_128K%29.mp3 32.5 -43.1 0.002
+got https://archive.org/download/20200403_20200403_1322/53-%20%D9%83%D9%84%20%D9%8A%D9%88%D9%85%20%D9%82%D8%B5%D8%A9%20_%D9%82%D8%B5%D8%A9%20%D9%81%D9%8A%20%D8%B3%D9%88%D8%A1%20%D8%A7%D9%84%D8%AE%D8%A7%D8%AA%D9%85%D8%A9%20_%D8%A8%D9%86%20%D8%B9%D8%AB%D9%8A%D9%85%D9%8A%D9%86%20%20_%D9%82%D8%B5%28MP3_128K%29.mp3 32.9 -44.0 0.0
+got https://archive.org/download/20200403_20200403_1322/95-%20%D9%83%D9%84%20%D9%8A%D9%88%D9%85%20%D9%82%D8%B5%D8%A9%20_%D9%82%D8%B5%D8%AA%D9%8A%D9%86%20%D9%88%D9%85%D8%A7%20%D8%AA%D8%AF%D8%B1%D9%8A%20%D9%86%D9%81%D8%B3%20%D8%A8%D8%A3%D9%8A%20%D8%A3%D8%B1%D8%B6%20%D8%AA%D9%85%D9%88%D8%AA_%D8%A8%D9%86%28MP3_128K%29.mp3 22.5 -35.2 0.0
+got https://archive.org/download/ma9ate3-islamiya_up-by_ayoub-islam/0050.mp3 23.8 -38.8 0.005
+got https://archive.org/download/9isass-anbiyae/%D9%82%D8%B5%D8%A9%20%D8%B9%D8%AC%D9%8A%D8%A8%D8%A9%20%D9%87%D8%B0%D9%87%20%D8%A7%D9%84%D8%A3%D9%85%20%D8%BA%D8%B6%D8%A8%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D8%A8%D9%86%D9%87%D8%A7%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%20%D9%84%D8%A3%D9%86%D9%87%20%D8%A3%D8%B6%D8%A7%D8%B9%20%D9%82%D9%84%D9%85%D9%87%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D9%88%D9%84%D9%83%D9%86%20%D9%83%D8%A7%D9%86%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B9%D8%AF%20%D8%B3%D9%86%D9%88%D8%A7%D8%AA%28MP3_128K%29.mp3 74.5 -90.8 0.149
+got https://archive.org/download/Mawsoa-mp3_Elahmad/041-.mp3 37.9 -64.1 0.284
+got https://archive.org/download/waleman-s487/33698.hq.mp3 33.0 -44.5 0.001
+got https://archive.org/download/Mawsoa-mp3_Elahmad/038-.mp3 37.5 -44.7 0.021
+transcribed story0.mp3 27 segments
+transcribed story1.mp3 50 segments
+transcribed story2.mp3 53 segments
+transcribed story3.mp3 96 segments
+transcribed story4.mp3 38 segments
+transcribed story5.mp3 59 segments
+transcribed story6.mp3 17 segments
+transcribed story7.mp3 44 segments
+encrypted ['story0.mp3', 'story1.mp3', 'story2.mp3', 'story3.mp3', 'story4.mp3', 'story5.mp3', 'story6.mp3', 'story7.mp3']
+done
